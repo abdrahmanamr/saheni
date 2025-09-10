@@ -1,0 +1,40 @@
+<AlarmsScreen>:
+    md_bg_color: app.theme_cls.bg_normal
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDTopAppBar:
+            title: app.i18n.t('alarms')
+            elevation: 2
+            right_action_items: [["magnify", lambda x: root.toggle_search()], ["account-group", lambda x: root.manage_groups()]]
+        MDTextField:
+            id: search
+            hint_text: 'Search by tag or time'
+            size_hint_y: None
+            height: self.minimum_height
+            on_text: root.refresh()
+        RecycleView:
+            id: rv
+            viewclass: 'AlarmListItem'
+            RecycleBoxLayout:
+                padding: dp(8)
+                default_size: None, dp(72)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+    MDFloatingActionButton:
+        icon: 'plus'
+        pos: dp(16), dp(16)
+        md_bg_color: app.theme_cls.primary_color
+        on_release: root.add_alarm()
+
+
+<AlarmListItem>:
+    _alarm_id: ''
+    on_release: root.open_edit()
+    IconLeftWidget:
+        icon: 'alarm'
+    IconRightWidget:
+        icon: 'toggle-switch'
+        on_release: root.toggle()
+

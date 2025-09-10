@@ -1,0 +1,85 @@
+<AlarmFormContent>:
+    orientation: 'vertical'
+    spacing: dp(8)
+    padding: dp(8)
+    MDBoxLayout:
+        adaptive_height: True
+        spacing: dp(8)
+        MDLabel:
+            text: 'Time'
+            size_hint_x: None
+            width: dp(72)
+        MDRaisedButton:
+            text: root.time_label
+            on_release: root.open_time_picker()
+    MDBoxLayout:
+        adaptive_height: True
+        spacing: dp(6)
+        MDLabel:
+            text: 'Days'
+            size_hint_x: None
+            width: dp(72)
+        ScrollView:
+            do_scroll_y: False
+            MDBoxLayout:
+                id: days_box
+                adaptive_height: True
+                spacing: dp(6)
+                MDChip:
+                    id: day_0
+                    text: 'Mon'
+                    check: True
+                MDChip:
+                    id: day_1
+                    text: 'Tue'
+                    check: True
+                MDChip:
+                    id: day_2
+                    text: 'Wed'
+                    check: True
+                MDChip:
+                    id: day_3
+                    text: 'Thu'
+                    check: True
+                MDChip:
+                    id: day_4
+                    text: 'Fri'
+                    check: True
+                MDChip:
+                    id: day_5
+                    text: 'Sat'
+                    check: True
+                MDChip:
+                    id: day_6
+                    text: 'Sun'
+                    check: True
+    MDTextField:
+        id: tag
+        hint_text: 'Tag'
+    MDTextField:
+        id: snooze
+        hint_text: 'Snooze minutes'
+        input_filter: 'int'
+        text: '10'
+    MDTextField:
+        id: max_snoozes
+        hint_text: 'Max snoozes'
+        input_filter: 'int'
+        text: '3'
+    MDBoxLayout:
+        adaptive_height: True
+        spacing: dp(8)
+        MDLabel:
+            text: 'Auto delete on dismiss'
+        MDSwitch:
+            id: auto_delete
+            active: False
+    MDBoxLayout:
+        adaptive_height: True
+        spacing: dp(8)
+        MDLabel:
+            text: 'Vibrate'
+        MDSwitch:
+            id: vibrate
+            active: True
+

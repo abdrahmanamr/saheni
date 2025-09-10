@@ -1,0 +1,6 @@
+kivy==2.3.0
+kivymd==1.2.0
+pyjnius==1.6.1
+tzdata==2024.1
+pytz==2024.1
+python-dateutil==2.9.0.post0
