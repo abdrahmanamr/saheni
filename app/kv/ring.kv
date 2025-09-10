@@ -1,0 +1,30 @@
+<RingScreen>:
+    md_bg_color: app.theme_cls.bg_normal
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(24)
+        spacing: dp(16)
+        MDLabel:
+            id: title
+            text: app.i18n.t('ringing')
+            halign: 'center'
+            theme_text_color: 'Primary'
+            font_style: 'H4'
+        MDLabel:
+            text: app.i18n.t('math_quiz')
+            halign: 'center'
+            theme_text_color: 'Secondary'
+        MDTextField:
+            id: quiz
+            helper_text_mode: 'on_focus'
+            input_filter: 'int'
+            hint_text: '2 + 3 = ?'
+            on_text_validate: root.try_dismiss()
+        MDRaisedButton:
+            text: app.i18n.t('snooze')
+            md_bg_color: app.theme_cls.primary_color
+            on_release: root.snooze()
+        MDFlatButton:
+            text: app.i18n.t('dismiss')
+            on_release: root.try_dismiss()
+
